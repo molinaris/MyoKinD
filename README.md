@@ -79,6 +79,7 @@ MyoKinD/
 │   ├── plot_example_kinematic_metrics.py  # plots one trial's finger positions, per-cycle position/velocity, and spectra
 │   ├── plot_interactive_kinematic.py  # interactive 3D view of the angle-estimation geometry for any chosen trial
 │   ├── aggregate_kinematic_metrics.py  # runs the above across participants, writes the metric tables + population figure
+│   ├── plot_harmonic_amplitudes.py  # harmonics 2-10 as % of the fundamental (supports the 2nd-5th harmonic limit of THDN)
 │   ├── statistical_analysis.R     # ART mixed-effects models with Bonferroni post hoc comparisons
 │   ├── kinematic_metrics_participants.csv  # participant-level metric table (input of statistical_analysis.R)
 │   ├── kinematic_significant_interactions.csv  # significant Task x Frequency interactions from R (figure annotations)
@@ -255,6 +256,8 @@ general conventions listed in [Processing conventions](#processing-conventions):
   M. Pinch, and Tripod -> middle; Ring-Little and 5-Finger -> ring; Thumb -> thumb), and cycles shorter
   than 80% of the expected period are discarded.
 - **THDN:** same definition as in the dataset paper, but with an 8 s Hamming window for the Welch PSD.
+  Harmonics 6-10 carry on average less than 1% of the harmonic power and change THDN by at most
+  0.55 percentage points (`plot_harmonic_amplitudes.py`), so the computation stops at the 5th harmonic.
 - **Left-handed participant:** Sub005 is left-handed, so the sign of the reference axis C is reversed.
 
 ### Usage
@@ -278,6 +281,9 @@ python biomechanical_model/aggregate_kinematic_metrics.py --root /path/to/Datase
 
 # Optional: also save the trial-level table (one row per repetition)
 python biomechanical_model/aggregate_kinematic_metrics.py --root /path/to/Dataset --participants all --output-csv kinematic_metrics_trials.csv --output-csv-averaged kinematic_metrics_participants.csv
+
+# Supplementary figure: harmonics 2-10 as % of the fundamental, all trials and fingers
+python biomechanical_model/plot_harmonic_amplitudes.py --root /path/to/Dataset --participants all --output harmonic_amplitudes
 
 # Statistical analysis of the participant-level table (ART mixed-effects models, Bonferroni post hoc comparisons)
 Rscript biomechanical_model/statistical_analysis.R

@@ -33,9 +33,9 @@ options(contrasts = c("contr.sum", "contr.poly"), width = 180)
 emmeans::emm_options(lmer.df = "kenward-roger")
 
 
-METRICS <- c("rom_deg", "mean_speed_deg_s", "thdn_percent")
+METRICS <- c("thdn_percent", "rom_deg", "mean_speed_deg_s")
 
-METRIC_LABELS <- c(rom_deg = "RoM", mean_speed_deg_s = "Mean Speed", thdn_percent = "THDN")
+METRIC_LABELS <- c(thdn_percent = "THDN", rom_deg = "RoM", mean_speed_deg_s = "Mean Speed")
 
 FINGERS <- c("thumb", "index", "middle", "ring", "little")
 
@@ -114,11 +114,11 @@ df <- readr::read_csv(
   show_col_types = FALSE,
   col_types = cols(participant = col_character(), task = col_character(),
                    frequency = col_character(), finger = col_character(),
-                   rom_deg = col_double(), mean_speed_deg_s = col_double(),
-                   thdn_percent = col_double()))
+                   thdn_percent = col_double(), rom_deg = col_double(),
+                   mean_speed_deg_s = col_double()))
 
 required_columns <- c("participant", "task", "frequency", "finger",
-                       "rom_deg", "mean_speed_deg_s", "thdn_percent")
+                       "thdn_percent", "rom_deg", "mean_speed_deg_s")
 
 missing_columns <- setdiff(required_columns, names(df))
 

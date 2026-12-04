@@ -38,7 +38,7 @@ def test_build_averaged_table_averages_the_three_repetitions_per_finger():
     averaged = build_averaged_table(metrics)
 
     assert list(averaged.columns) == [
-        "participant", "task", "frequency", "finger", "rom_deg", "mean_speed_deg_s", "thdn_percent"
+        "participant", "task", "frequency", "finger", "thdn_percent", "rom_deg", "mean_speed_deg_s"
     ]
     assert len(averaged) == 5
 

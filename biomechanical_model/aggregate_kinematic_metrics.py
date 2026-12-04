@@ -5,18 +5,18 @@ repetitions, and produce descriptive statistics, frequency-mismatch summaries,
 and population-level distribution plots.
 
 Processes every requested trial (up to 8 tasks × 2 frequencies × 3
-repetitions) for each participant. Range of movement (RoM) and mean angular
-speed are computed using the angle-estimation functions in
-``biomechanical_model/estimate_kinematic_angles.py``; THDN (normalized total
-harmonic distortion) and the detected fundamental frequency are computed with
+repetitions) for each participant. THDN (normalized total harmonic
+distortion) and the detected fundamental frequency are computed with
 ``compute_thdn`` from ``validation/kinematic_quality.py``, using the
 biomechanical-model parameters defined in ``estimate_kinematic_angles.py``
-(5-40 s trim, 8 s Hamming window).
+(5-40 s trim, 8 s Hamming window); range of movement (RoM) and mean angular
+speed are computed using the angle-estimation functions in
+``biomechanical_model/estimate_kinematic_angles.py``.
 
 Results are saved at two levels of aggregation. The trial-level CSV stores one
 row per participant × task × frequency × repetition × finger, with columns
-participant, task, frequency, repetition, finger, rom_deg, mean_speed_deg_s,
-thdn_percent, target_frequency_hz, detected_frequency_hz, and frequency_match.
+participant, task, frequency, repetition, finger, thdn_percent, rom_deg,
+mean_speed_deg_s, target_frequency_hz, detected_frequency_hz, and frequency_match.
 The participant-level CSV averages the three repetitions within each
 participant × task × frequency × finger condition, yielding one value per
 participant per condition; this file is read by ``statistical_analysis.R``.
@@ -26,8 +26,8 @@ terminal for each metric and condition. Trials whose detected fundamental
 frequency does not match the target metronome frequency are flagged and
 summarised in a separate mismatch report.
 
-Population-level distribution plots are generated for RoM, mean angular speed,
-and THDN for each finger across tasks and frequencies. Statistical annotations
+Population-level distribution plots are generated for THDN, RoM, and mean
+angular speed for each finger across tasks and frequencies. Statistical annotations
 marking significant Task × Frequency interactions are read from
 ``biomechanical_model/kinematic_significant_interactions.csv``, which is
 produced by ``statistical_analysis.R``. That script fits an aligned rank
@@ -77,8 +77,8 @@ TASK_FINGERS = {"1": ["index"], "2": ["middle"], "3": ["ring", "little"], "4": [
                 "6": ["thumb", "middle"], "7": ["thumb", "index", "middle"], "8": FINGERS}
 FREQUENCY_LABELS = {"05": "0.50 Hz", "075": "0.75 Hz"}
 
-PLOT_METRICS = ["rom_deg", "mean_speed_deg_s", "thdn_percent"]
-PLOT_METRIC_LABELS = ["RoM (deg)", "Mean Speed (deg/s)", r"$\mathrm{THD}_{\mathrm{N}}$ (%)"]
+PLOT_METRICS = ["thdn_percent", "rom_deg", "mean_speed_deg_s"]
+PLOT_METRIC_LABELS = [r"$\mathrm{THD}_{\mathrm{N}}$ (%)", "RoM (deg)", "Mean Speed (deg/s)"]
 
 PLOT_COLORS = {"05": "#FF8000", "075": "#0073E6"}
 
@@ -118,9 +118,9 @@ def process_trial(root: Path, participant: str, task: str, freq: str, rep: int) 
     target = FREQ_CODE_TO_HZ[freq]
 
     return pd.DataFrame([{"participant": participant, "task": task, "frequency": freq, "repetition": rep,
-                          "finger": finger, "rom_deg": rom.loc[finger, "RoM"],
-                          "mean_speed_deg_s": speed.loc[finger, "mean_speed"],
-                          "thdn_percent": thdn[finger], "target_frequency_hz": target,
+                          "finger": finger, "thdn_percent": thdn[finger],
+                          "rom_deg": rom.loc[finger, "RoM"],
+                          "mean_speed_deg_s": speed.loc[finger, "mean_speed"], "target_frequency_hz": target,
                           "detected_frequency_hz": details[finger]["detected_frequency"],
                           "frequency_match": details[finger]["detected_frequency"] == target} for finger in FINGERS])
 
@@ -311,7 +311,7 @@ def _load_significance_results(participants: list[str]) -> tuple[pd.DataFrame, s
 
 
 def plot_population_kinematic_metrics(averaged: pd.DataFrame, participants: list[str]) -> tuple[Figure, str | None]:
-    """Plot population RoM, mean speed, and THDN."""
+    """Plot population THDN, RoM, and mean speed."""
     significance, warning = _load_significance_results(participants)
     data = averaged.copy()
     for column in ["task", "frequency", "finger"]:

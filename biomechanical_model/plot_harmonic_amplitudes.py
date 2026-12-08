@@ -116,7 +116,8 @@ def plot_harmonics(df: pd.DataFrame) -> Figure:
 
         share = sub["excluded_power_share_percent"]
         ax.text(0.97, 0.96, f"Harmonics {EXCLUDED_HARMONICS[0]}–{EXCLUDED_HARMONICS[-1]}:\n"
-                            f"{share.median():.2f}% of harmonic power\n(median; mean {share.mean():.2f}%)",
+                            f"median {share.median():.2f}% of harmonic power\n"
+                            f"(95th percentile {share.quantile(0.95):.2f}%)",
                 transform=ax.transAxes, ha="right", va="top", fontsize=9,
                 bbox={"facecolor": "white", "edgecolor": "0.7", "boxstyle": "round,pad=0.3"})
         ax.text(THDN_N_HARMONICS + 0.6, Y_MIN / 2, r"excluded from $\mathrm{THD}_{\mathrm{N}}$",
@@ -127,7 +128,6 @@ def plot_harmonics(df: pd.DataFrame) -> Figure:
         ax.set_xticks(HARMONICS)
         ax.set_xlim(1.4, MAX_HARMONIC + 0.6)
         ax.set_xlabel("Harmonic order")
-        ax.grid(axis="y", which="major", color="0.85", linewidth=0.6)
         ax.spines[["top", "right"]].set_visible(False)
         ax.text(0.02, 0.96, f"{letter}) {FREQUENCY_LABELS[freq]}", transform=ax.transAxes,
                 fontsize=12, fontweight="bold", va="top")

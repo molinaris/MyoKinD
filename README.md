@@ -80,6 +80,8 @@ MyoKinD/
 │   ├── plot_interactive_kinematic.py  # interactive 3D view of the angle-estimation geometry for any chosen trial
 │   ├── aggregate_kinematic_metrics.py  # runs the above across participants, writes the metric tables + population figure
 │   ├── plot_harmonic_amplitudes.py  # harmonics 2-10 as % of the fundamental (supports the 2nd-5th harmonic limit of THDN)
+│   ├── plot_thdn_decomposition.py  # ratio 0.75/0.50 Hz of THDN, harmonics 2-5, and A1_max (decomposition of the frequency effect on THDN)
+│   ├── plot_filter_spectral_check.py  # angle and marker PSDs vs low-pass bounds (Woltring filter does not attenuate the THDN harmonics)
 │   ├── statistical_analysis.R     # ART mixed-effects models with Bonferroni post hoc comparisons
 │   ├── kinematic_metrics_participants.csv  # participant-level metric table (input of statistical_analysis.R)
 │   ├── kinematic_significant_interactions.csv  # significant Task x Frequency interactions from R (figure annotations)
@@ -256,8 +258,9 @@ general conventions listed in [Processing conventions](#processing-conventions):
   M. Pinch, and Tripod -> middle; Ring-Little and 5-Finger -> ring; Thumb -> thumb), and cycles shorter
   than 80% of the expected period are discarded.
 - **THDN:** same definition as in the dataset paper, but with an 8 s Hamming window for the Welch PSD.
-  Harmonics 6-10 carry on average less than 1% of the harmonic power and change THDN by at most
-  0.55 percentage points (`plot_harmonic_amplitudes.py`), so the computation stops at the 5th harmonic.
+  Harmonics 6-10 carry a median of 0.25% (0.50 Hz) and 0.09% (0.75 Hz) of the harmonic power
+  (95th percentile: 2.29% and 1.15%) and change THDN by at most 0.55 percentage points
+  (`plot_harmonic_amplitudes.py`), so the computation stops at the 5th harmonic.
 - **Left-handed participant:** Sub005 is left-handed, so the sign of the reference axis C is reversed.
 
 ### Usage
@@ -284,6 +287,12 @@ python biomechanical_model/aggregate_kinematic_metrics.py --root /path/to/Datase
 
 # Supplementary figure: harmonics 2-10 as % of the fundamental, all trials and fingers
 python biomechanical_model/plot_harmonic_amplitudes.py --root /path/to/Dataset --participants all --output harmonic_amplitudes
+
+# Supplementary figure: decomposition of the frequency effect on THDN (ratio 0.75/0.50 Hz of THDN, harmonics 2-5, and A1_max)
+python biomechanical_model/plot_thdn_decomposition.py --root /path/to/Dataset --participants all --output thdn_decomposition
+
+# Supplementary figure: spectral check of the Woltring filter attenuation (angle PSD harmonics, marker PSD vs low-pass bounds)
+python biomechanical_model/plot_filter_spectral_check.py --root /path/to/Dataset --participants all --output filter_spectral_check
 
 # Statistical analysis of the participant-level table (ART mixed-effects models, Bonferroni post hoc comparisons)
 Rscript biomechanical_model/statistical_analysis.R

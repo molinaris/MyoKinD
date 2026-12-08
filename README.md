@@ -87,6 +87,8 @@ MyoKinD/
 │   ├── kinematic_significant_interactions.csv  # significant Task x Frequency interactions from R (figure annotations)
 │   └── kinematic_statistical_analysis.txt  # full R statistical report
 └── tests/                         # pytest suite, one test_<script>.py per script (see Tests)
+    ├── dataset/                   # tests of examples/, validation/, and figures/
+    └── biomechanical_model/       # tests of biomechanical_model/
 ```
 
 ## Installation
@@ -241,7 +243,7 @@ markers.
 Each joint angle is computed as the rotation between two vectors, A and B, around a third vector, C,
 that serves as the reference axis. Vicon ProCalc applies the same procedure to generate the dataset's
 `Angles` files, and `estimate_kinematic_angles.py` reproduces them from the `Trajectories` files with a
-maximum difference below 0.001° (verified by `tests/test_estimate_kinematic_angles.py`).
+maximum difference below 0.001° (verified by `tests/biomechanical_model/test_estimate_kinematic_angles.py`).
 
 From the estimated angles, the analysis characterizes each finger with range of movement (RoM), mean
 angular speed, and THDN, aggregates these metrics across participants, and compares tasks and
@@ -300,8 +302,10 @@ Rscript biomechanical_model/statistical_analysis.R
 
 ## Tests
 
-Each script has a matching test file in `tests/` (for example, `tests/test_load_hdsemg.py` tests
-`examples/load_hdsemg.py`). Some tests use small synthetic signals and always run. Others load real
+Each script has a matching test file in `tests/`, grouped by paper: `tests/dataset/` for `examples/`,
+`validation/`, and `figures/` (for example, `tests/dataset/test_load_hdsemg.py` tests
+`examples/load_hdsemg.py`), and `tests/biomechanical_model/` for `biomechanical_model/`. The shared
+fixtures are in `tests/conftest.py`. Some tests use small synthetic signals and always run. Others load real
 recordings and only run when the location of the `Dataset/` folder is given in the
 `MYOKIND_DATASET_ROOT` environment variable; without it, those tests are reported as skipped.
 
@@ -316,13 +320,18 @@ pytest tests/
 # Run all tests, including those that load real recordings
 MYOKIND_DATASET_ROOT=/path/to/Dataset pytest tests/
 
+# Run the tests of one paper only
+pytest tests/dataset/
+pytest tests/biomechanical_model/
+
 # Run the tests of a single script
-pytest tests/test_estimate_kinematic_angles.py
+pytest tests/biomechanical_model/test_estimate_kinematic_angles.py
 ```
 
 On Windows (PowerShell), set the variable first with `$env:MYOKIND_DATASET_ROOT = "C:\path\to\Dataset"`
-and then run `pytest tests/`. Five `probe_*` tests in `test_inspect_dataset.py` read small synthetic files
-from `tests/fixtures/`, which is not included in this repository, so they fail with `FileNotFoundError`.
+and then run `pytest tests/`. Five `probe_*` tests in `tests/dataset/test_inspect_dataset.py` read small
+synthetic files from `tests/fixtures/`, which is not included in this repository, so they fail with
+`FileNotFoundError`.
 
 ## License
 

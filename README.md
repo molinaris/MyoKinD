@@ -281,7 +281,9 @@ python biomechanical_model/estimate_kinematic_angles.py --root /path/to/Dataset 
 python biomechanical_model/estimate_kinematic_angles.py --root /path/to/Dataset --participant Sub017 --task 6 --freq 075 --rep 2 --mode interactive
 
 # Aggregate across participants into one row per participant/task/frequency/finger (repetitions averaged)
-python biomechanical_model/aggregate_kinematic_metrics.py --root /path/to/Dataset --participants Sub001 Sub002 Sub003 --output-csv-averaged kinematic_metrics_participants.csv
+# Quick test on three participants (separate file name, so the 21-participant table read by R is kept)
+python biomechanical_model/aggregate_kinematic_metrics.py --root /path/to/Dataset --participants Sub001 Sub002 Sub003 --output-csv-averaged kinematic_metrics_participants_example.csv
+# All 21 participants: the table read by statistical_analysis.R
 python biomechanical_model/aggregate_kinematic_metrics.py --root /path/to/Dataset --participants all --output-csv-averaged kinematic_metrics_participants.csv --output population_kinematic_metrics.png
 
 # Optional: also save the trial-level table (one row per repetition)

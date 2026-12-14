@@ -6,11 +6,11 @@ Sinusoidally Modulated Dynamic Finger Movements*, described in the IEEE Data Des
 Avilés-Carrillo, Molinari, and Elias. Molinari and Avilés-Carrillo contributed
 equally to the development of this repository. Dataset DOI: `10.6084/m9.figshare.31032934`.
 
-The repository also contains the implementation of the biomechanical hand model used to obtain the
-dataset's joint angles from the marker trajectories, together with the kinematic analysis built on it
-(see [Biomechanical hand model](#biomechanical-hand-model)). This model is described in
-Avilés-Carrillo et al. (2026), *A Biomechanical Hand Model to Quantify Finger Joint Kinematics Using a
-3D Motion Capture System*, DOI: `10.64898/2026.02.09.704796`.
+The repository also contains the implementation of the reduced biomechanical hand model used to obtain
+the dataset's joint angles from the marker trajectories, together with the spectral and kinematic
+analysis built on it (see [Biomechanical hand model](#biomechanical-hand-model)). This analysis is
+described in Avilés-Carrillo et al. (2026), *Spectral and Kinematic Characterization of Rhythmic Finger
+Movements Using a Reduced Biomechanical Hand Model*, DOI: `10.64898/2026.02.09.704796`.
 
 This repository does **not** ship the dataset itself. Download it from Figshare, unzip it, and point the
 scripts below at the resulting `Dataset/` folder (the one that directly contains `Sub001/ … Sub021/`).
@@ -235,8 +235,8 @@ per-trial processing.
 
 ## Biomechanical hand model
 
-`biomechanical_model/` contains the implementation of the hand model described in Avilés-Carrillo et al.
-(2026). The model quantifies thumb opposition-reposition (O-R) and the flexion-extension (F-E) of the
+`biomechanical_model/` contains the implementation of the reduced biomechanical hand model used in
+Avilés-Carrillo et al. (2026). The model quantifies thumb opposition-reposition (O-R) and the flexion-extension (F-E) of the
 index, middle, ring, and little fingers through projected joint angles derived from the motion capture
 markers.
 

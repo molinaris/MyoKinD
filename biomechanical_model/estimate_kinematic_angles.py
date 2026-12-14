@@ -52,11 +52,11 @@ These parameters belong to the biomechanical-model analysis and differ from
 the dataset-validation settings in validation/kinematic_quality.py (4-44 s
 trim, 4 s periodic Hann window).
 
-The biomechanical model and kinematic analysis implemented in this example
-are described in:
+The reduced biomechanical model and the spectral and kinematic analysis
+implemented in this example are described in:
 
-    Avilés-Carrillo et al. (2026), "A Biomechanical Hand Model to Quantify
-    Finger Joint Kinematics Using a 3D Motion Capture System."
+    Avilés-Carrillo et al. (2026), "Spectral and Kinematic Characterization
+    of Rhythmic Finger Movements Using a Reduced Biomechanical Hand Model."
     DOI: 10.64898/2026.02.09.704796
 
 Usage:
